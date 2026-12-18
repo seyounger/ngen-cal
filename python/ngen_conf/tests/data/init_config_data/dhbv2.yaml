@@ -14,7 +14,9 @@ T_gravel: 0.0
 T_sand: 0.0
 T_silt: 0.0
 aridity: 0.0
+catchment_id: cat-2453
 catchsize: 0.0
+dtype: float32
 glaciers: 0.0
 lengthkm: 0.0
 meanP: 0.0
@@ -30,3 +32,9 @@ snow_fraction: 0.0
 snowfall_fraction: 0.0
 uparea: 0.0
 verbose: false
+warmup:
+  cycle_days: 14
+  daily_mode: periodic
+  daily_warmup_days: 351
+  hourly_mode: periodic
+  hourly_warmup_hours: 336

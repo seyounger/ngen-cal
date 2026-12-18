@@ -236,3 +236,33 @@ def test_sacsma(sacsma_config: str):
 def test_sacsma_params(sacsma_params_config: str):
     o = SacSmaParams.from_str(sacsma_params_config)
     assert o.to_str() == sacsma_params_config
+
+
+def test_dhbv2_keeps_runtime_keys():
+    # keys from upstream's (NOAA-OWP/dhbv2) example MTS config must survive a round trip
+    o = Dhbv2Mts.from_yaml_str(
+        "catchment_id: cat-2453\n"
+        "permeability: -14.05\n"
+        "dtype: float32\n"
+        "warmup:\n"
+        "  cycle_days: 14\n"
+        "  hourly_mode: cold\n"
+    )
+    serialized = o.to_yaml_str()
+    assert "catchment_id: cat-2453" in serialized
+    assert "permeability: -14.05" in serialized
+    assert "dtype: float32" in serialized
+    assert "cycle_days: 14" in serialized
+    assert "hourly_mode: cold" in serialized
+    # unset warmup keys fall back to the BMI's defaults
+    assert "daily_mode" not in serialized
+
+
+def test_dhbv2_rejects_invalid_warmup():
+    import pydantic
+    import pytest
+
+    with pytest.raises(pydantic.ValidationError):
+        Dhbv2Mts(warmup={"hourly_warmup_hours": 30})
+    with pytest.raises(pydantic.ValidationError):
+        Dhbv2Mts(warmup={"hourly_mode": "once"})

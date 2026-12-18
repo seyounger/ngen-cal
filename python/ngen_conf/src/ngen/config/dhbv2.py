@@ -7,7 +7,11 @@ from .bmi_formulation import BMIPython
 
 
 class Dhbv2Mts(BMIPython):
-    """A BMIPython implementation for the δHBV2.0 MTS module."""
+    """A BMIPython implementation for the δHBV2.0 MTS module.
+
+    Source: https://github.com/NOAA-OWP/dhbv2 (checked against commit 811769a,
+    2026-10-05).
+    """
 
     python_type: str = "dhbv2.mts_bmi.MtsDeltaModelBmi"
     main_output_variable: Literal[
